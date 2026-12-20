@@ -1,0 +1,540 @@
+{
+  "meta": {
+    "version": "0.1.0",
+    "status": "Rules checked against public and official sources on 2026-12-20; not yet confirmed with a government office. Kalaignar Magalir Urimai Thogai needs review after 2025 changes",
+    "translation_status": "Tamil and Kannada strings pending native-speaker review"
+  },
+  "fields": {
+    "state": {
+      "type": "enum",
+      "options": [
+        "TN",
+        "KA",
+        "OTHER"
+      ],
+      "label": "State of residence",
+      "ask": "Which state do you live in?"
+    },
+    "age": {
+      "type": "int",
+      "label": "Age (years)",
+      "ask": "How old is the applicant?"
+    },
+    "gender": {
+      "type": "enum",
+      "options": [
+        "female",
+        "male",
+        "other"
+      ],
+      "label": "Gender",
+      "ask": "Is the applicant a woman, a man, or another gender?"
+    },
+    "is_head_of_family": {
+      "type": "bool",
+      "label": "Head of family on the ration card",
+      "ask": "Is the applicant named as head of the family on the ration card?"
+    },
+    "has_ration_card": {
+      "type": "bool",
+      "label": "Household has a ration card",
+      "ask": "Does the household have a ration card?"
+    },
+    "annual_family_income": {
+      "type": "int",
+      "label": "Annual family income (₹)",
+      "ask": "Roughly how much does the whole family earn in a year?"
+    },
+    "owns_cultivable_land": {
+      "type": "bool",
+      "label": "Family owns cultivable land",
+      "ask": "Does the family own farmland in its own name?"
+    },
+    "wet_land_acres": {
+      "type": "number",
+      "label": "Wet (irrigated) land owned (acres)",
+      "ask": "How many acres of wet (irrigated) land does the family own?"
+    },
+    "dry_land_acres": {
+      "type": "number",
+      "label": "Dry land owned (acres)",
+      "ask": "How many acres of dry land does the family own?"
+    },
+    "annual_electricity_units": {
+      "type": "int",
+      "label": "Household electricity use per year (units)",
+      "ask": "About how many electricity units does the house use in a year?"
+    },
+    "is_income_tax_payer": {
+      "type": "bool",
+      "label": "Anyone in the family pays income tax",
+      "ask": "Does anyone in the family pay income tax?"
+    },
+    "is_gst_filer": {
+      "type": "bool",
+      "label": "Applicant or spouse files GST returns",
+      "ask": "Does the applicant or their spouse file GST returns?"
+    },
+    "is_govt_employee": {
+      "type": "bool",
+      "label": "Family member is a government employee",
+      "ask": "Is anyone in the family a government employee?"
+    },
+    "is_registered_professional": {
+      "type": "bool",
+      "label": "Family member is a registered professional (doctor, engineer, lawyer, CA, architect)",
+      "ask": "Is anyone in the family a registered doctor, engineer, lawyer, chartered accountant or architect?"
+    },
+    "pension_over_10k": {
+      "type": "bool",
+      "label": "Family member gets a pension of ₹10,000+/month",
+      "ask": "Does anyone in the family receive a pension of ₹10,000 or more a month?"
+    },
+    "owns_four_wheeler": {
+      "type": "bool",
+      "label": "Family owns a four-wheeler",
+      "ask": "Does the family own a car or other four-wheeler?"
+    },
+    "secc_listed": {
+      "type": "bool",
+      "label": "Family is listed in SECC 2011 / PM-JAY beneficiary list",
+      "ask": "Is the family on the PM-JAY beneficiary list? (It can be checked at beneficiary.nha.gov.in.)"
+    },
+    "household_has_lpg": {
+      "type": "bool",
+      "label": "Household already has an LPG connection",
+      "ask": "Does the household already have an LPG gas connection?"
+    },
+    "poor_household_declaration": {
+      "type": "bool",
+      "label": "Eligible category or poor-household declaration",
+      "ask": "Does the family belong to a category like SC/ST, AAY or PMAY-G, or can it give the poor-household declaration?"
+    },
+    "studied_govt_school_6_to_12": {
+      "type": "bool",
+      "label": "Studied classes 6-12 in a government school",
+      "ask": "Did she study from class 6 to class 12 in a government school?"
+    },
+    "enrolled_higher_education": {
+      "type": "bool",
+      "label": "Enrolled in a first degree, diploma or ITI course",
+      "ask": "Is she now enrolled in a degree, diploma or ITI course?"
+    }
+  },
+  "schemes": [
+    {
+      "id": "pm-kisan",
+      "name": {
+        "en": "PM-KISAN",
+        "ta": "பிஎம்-கிசான்",
+        "kn": "ಪಿಎಂ-ಕಿಸಾನ್"
+      },
+      "level": "central",
+      "state": null,
+      "category": "economic_mobility",
+      "benefit": {
+        "en": "₹6,000 a year, paid in three instalments to the family's bank account",
+        "ta": "ஆண்டுக்கு ₹6,000, மூன்று தவணைகளில் வங்கிக் கணக்கில்",
+        "kn": "ವರ್ಷಕ್ಕೆ ₹6,000, ಮೂರು ಕಂತುಗಳಲ್ಲಿ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ"
+      },
+      "source_url": "https://pmkisan.gov.in/",
+      "how_to_apply": "Register on pmkisan.gov.in (New Farmer Registration) or at a Common Service Centre, with land records, Aadhaar and bank details.",
+      "last_checked": "2026-12-20",
+      "verification_status": "checked",
+      "criteria": [
+        {
+          "id": "PMK-1",
+          "field": "owns_cultivable_land",
+          "op": "eq",
+          "value": true,
+          "text": "The family owns cultivable land in its own name"
+        },
+        {
+          "id": "PMK-2",
+          "field": "is_income_tax_payer",
+          "op": "eq",
+          "value": false,
+          "text": "No family member paid income tax in the last assessment year"
+        },
+        {
+          "id": "PMK-3",
+          "field": "is_govt_employee",
+          "op": "eq",
+          "value": false,
+          "text": "No family member is a serving or retired government employee (Group D / MTS staff are exempt from this exclusion)"
+        },
+        {
+          "id": "PMK-4",
+          "field": "is_registered_professional",
+          "op": "eq",
+          "value": false,
+          "text": "No family member is a registered professional (doctor, engineer, lawyer, CA, architect)"
+        },
+        {
+          "id": "PMK-5",
+          "field": "pension_over_10k",
+          "op": "eq",
+          "value": false,
+          "text": "No family member receives a monthly pension of ₹10,000 or more (MTS / Class IV / Group D pensioners are exempt)"
+        }
+      ],
+      "notes": [
+        "Confirmed against the official PM-KISAN FAQ: income-tax payers, registered professionals and pensioners on ₹10,000+ a month are excluded.",
+        "Serving or retired MTS / Class IV / Group D employees are exempt from both the government-employee and the pension exclusions (PMK-3, PMK-5).",
+        "Not modelled yet: exclusion of institutional landholders and of current or former holders of constitutional posts, ministers, MPs, MLAs and mayors."
+      ],
+      "sources": [
+        "https://pmkisan.gov.in/Documents/RevisedFAQ.pdf",
+        "https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines(English).pdf"
+      ]
+    },
+    {
+      "id": "pm-jay",
+      "name": {
+        "en": "Ayushman Bharat PM-JAY",
+        "ta": "ஆயுஷ்மான் பாரத் PM-JAY",
+        "kn": "ಆಯುಷ್ಮಾನ್ ಭಾರತ್ PM-JAY"
+      },
+      "level": "central",
+      "state": null,
+      "category": "health",
+      "benefit": {
+        "en": "Cashless hospital cover of up to ₹5 lakh per family per year",
+        "ta": "ஒரு குடும்பத்திற்கு ஆண்டுக்கு ₹5 லட்சம் வரை பணமில்லா மருத்துவக் காப்பீடு",
+        "kn": "ಪ್ರತಿ ಕುಟುಂಬಕ್ಕೆ ವರ್ಷಕ್ಕೆ ₹5 ಲಕ್ಷದವರೆಗೆ ನಗದುರಹಿತ ಆಸ್ಪತ್ರೆ ವೆಚ್ಚ"
+      },
+      "source_url": "https://pmjay.gov.in/",
+      "how_to_apply": "Check the name at beneficiary.nha.gov.in, then get an Ayushman card made at an empanelled hospital or Common Service Centre.",
+      "last_checked": "2026-12-20",
+      "verification_status": "checked",
+      "criteria": [
+        {
+          "id": "PMJAY-1",
+          "any_of": [
+            {
+              "id": "PMJAY-1a",
+              "field": "secc_listed",
+              "op": "eq",
+              "value": true,
+              "text": "The family is on the PM-JAY (SECC 2011 based) beneficiary list"
+            },
+            {
+              "id": "PMJAY-1b",
+              "field": "age",
+              "op": "gte",
+              "value": 70,
+              "text": "The applicant is 70 or older (senior citizen extension, regardless of income)"
+            }
+          ],
+          "text": "Either listed as a beneficiary family, or aged 70+"
+        }
+      ],
+      "notes": [
+        "Confirmed with NHA's FAQ: from age 70, eligibility is by age alone (as recorded in Aadhaar), regardless of income, through the Ayushman Vay Vandana card.",
+        "A person covered by another government health scheme must choose one of the two schemes."
+      ],
+      "sources": [
+        "https://www.nha.gov.in/img/resources/English_FAQs_related_to_the_benefits_for_senior_citizens.pdf",
+        "https://pmjay.gov.in/"
+      ]
+    },
+    {
+      "id": "pmuy",
+      "name": {
+        "en": "PM Ujjwala Yojana",
+        "ta": "பிரதமர் உஜ்வலா திட்டம்",
+        "kn": "ಪ್ರಧಾನ ಮಂತ್ರಿ ಉಜ್ವಲ ಯೋಜನೆ"
+      },
+      "level": "central",
+      "state": null,
+      "category": "economic_mobility",
+      "benefit": {
+        "en": "A free LPG connection for the household, in the woman's name",
+        "ta": "பெண்ணின் பெயரில் இலவச சமையல் எரிவாயு இணைப்பு",
+        "kn": "ಮಹಿಳೆಯ ಹೆಸರಿನಲ್ಲಿ ಉಚಿತ ಎಲ್‌ಪಿಜಿ ಸಂಪರ್ಕ"
+      },
+      "source_url": "https://pmuy.gov.in/",
+      "how_to_apply": "Apply on pmuy.gov.in or at the nearest LPG distributor with KYC documents and the ration card.",
+      "last_checked": "2026-12-20",
+      "verification_status": "checked",
+      "criteria": [
+        {
+          "id": "PMUY-1",
+          "field": "gender",
+          "op": "eq",
+          "value": "female",
+          "text": "The applicant is a woman"
+        },
+        {
+          "id": "PMUY-2",
+          "field": "age",
+          "op": "gte",
+          "value": 18,
+          "text": "The applicant is 18 or older"
+        },
+        {
+          "id": "PMUY-3",
+          "field": "household_has_lpg",
+          "op": "eq",
+          "value": false,
+          "text": "No one in the household already has an LPG connection"
+        },
+        {
+          "id": "PMUY-4",
+          "field": "poor_household_declaration",
+          "op": "eq",
+          "value": true,
+          "text": "The family belongs to an eligible category (e.g. SC/ST, AAY, PMAY-G) or gives the poor-household declaration"
+        }
+      ],
+      "notes": [
+        "Confirmed against the PMUY FAQ: an adult woman from a poor household (by the deprivation declaration) with no other LPG connection in the household.",
+        "Not modelled yet: the expansion SOP also excludes households with a motorised two/three/four-wheeler or fishing boat, and households paying professional tax."
+      ],
+      "sources": [
+        "https://www.pmuy.gov.in/faq.html",
+        "https://mopng.gov.in/files/marketing/lpg/75L-PMUY-SoP-10102023-(1).pdf"
+      ]
+    },
+    {
+      "id": "kmut",
+      "name": {
+        "en": "Kalaignar Magalir Urimai Thogai",
+        "ta": "கலைஞர் மகளிர் உரிமைத் தொகை",
+        "kn": "ಕಲೈಞರ್ ಮಗಳಿರ್ ಉರಿಮೈ ತೊಗೈ"
+      },
+      "level": "state",
+      "state": "TN",
+      "category": "economic_mobility",
+      "benefit": {
+        "en": "₹1,000 a month to the woman head of the family",
+        "ta": "குடும்பத் தலைவிக்கு மாதம் ₹1,000",
+        "kn": "ಕುಟುಂಬದ ಮಹಿಳಾ ಮುಖ್ಯಸ್ಥರಿಗೆ ತಿಂಗಳಿಗೆ ₹1,000"
+      },
+      "source_url": "https://kmut.tn.gov.in/",
+      "how_to_apply": "Apply through the camps run by the ration shop / local body, or via kmut.tn.gov.in, with the ration card and Aadhaar.",
+      "last_checked": "2026-12-20",
+      "verification_status": "needs-review",
+      "criteria": [
+        {
+          "id": "KMUT-1",
+          "field": "state",
+          "op": "eq",
+          "value": "TN",
+          "text": "The family lives in Tamil Nadu"
+        },
+        {
+          "id": "KMUT-2",
+          "field": "gender",
+          "op": "eq",
+          "value": "female",
+          "text": "The applicant is a woman"
+        },
+        {
+          "id": "KMUT-3",
+          "field": "is_head_of_family",
+          "op": "eq",
+          "value": true,
+          "text": "She is the head of the family on the ration card"
+        },
+        {
+          "id": "KMUT-4",
+          "field": "age",
+          "op": "gte",
+          "value": 21,
+          "text": "She is 21 or older"
+        },
+        {
+          "id": "KMUT-5",
+          "field": "annual_family_income",
+          "op": "lte",
+          "value": 250000,
+          "text": "Annual family income is ₹2.5 lakh or less"
+        },
+        {
+          "id": "KMUT-6",
+          "field": "wet_land_acres",
+          "op": "lte",
+          "value": 5,
+          "text": "The family owns no more than 5 acres of wet land"
+        },
+        {
+          "id": "KMUT-7",
+          "field": "dry_land_acres",
+          "op": "lte",
+          "value": 10,
+          "text": "The family owns no more than 10 acres of dry land"
+        },
+        {
+          "id": "KMUT-8",
+          "field": "annual_electricity_units",
+          "op": "lte",
+          "value": 3600,
+          "text": "Household electricity use is 3,600 units a year or less"
+        },
+        {
+          "id": "KMUT-9",
+          "field": "is_income_tax_payer",
+          "op": "eq",
+          "value": false,
+          "text": "No family member pays income tax"
+        },
+        {
+          "id": "KMUT-10",
+          "field": "is_govt_employee",
+          "op": "eq",
+          "value": false,
+          "text": "No family member is a government employee"
+        },
+        {
+          "id": "KMUT-11",
+          "field": "owns_four_wheeler",
+          "op": "eq",
+          "value": false,
+          "text": "The family does not own a four-wheeler"
+        }
+      ],
+      "notes": [
+        "Thresholds match the 2023 guidelines as reported in the press (income ≤ ₹2.5 lakh, 5 acres wet / 10 acres dry land, ≤ 3,600 units, age 21+).",
+        "Press reports say the criteria were relaxed in 2025 and new categories added. Not yet reflected: confirm against the latest Government Order before relying on these rules.",
+        "Not modelled yet: exclusion of pensioners, elected representatives and some social-security pension recipients."
+      ],
+      "sources": [
+        "https://www.thenewsminute.com/tamil-nadu/tn-govt-announces-eligibility-criteria-monthly-financial-assistance-scheme-179471",
+        "https://kmut.tn.gov.in/"
+      ]
+    },
+    {
+      "id": "pudhumai-penn",
+      "name": {
+        "en": "Pudhumai Penn",
+        "ta": "புதுமைப் பெண்",
+        "kn": "ಪುದುಮೈ ಪೆಣ್"
+      },
+      "level": "state",
+      "state": "TN",
+      "category": "education",
+      "benefit": {
+        "en": "₹1,000 a month while she studies, paid to her bank account",
+        "ta": "படிக்கும் காலத்தில் மாதம் ₹1,000, அவரது வங்கிக் கணக்கில்",
+        "kn": "ಓದುತ್ತಿರುವಾಗ ತಿಂಗಳಿಗೆ ₹1,000, ಆಕೆಯ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ"
+      },
+      "source_url": "https://www.pudhumaipenn.tn.gov.in/",
+      "how_to_apply": "Apply through the college's nodal officer on the Pudhumai Penn portal.",
+      "last_checked": "2026-12-20",
+      "verification_status": "checked",
+      "criteria": [
+        {
+          "id": "PP-1",
+          "field": "state",
+          "op": "eq",
+          "value": "TN",
+          "text": "She lives in Tamil Nadu"
+        },
+        {
+          "id": "PP-2",
+          "field": "gender",
+          "op": "eq",
+          "value": "female",
+          "text": "The student is a girl / woman"
+        },
+        {
+          "id": "PP-3",
+          "field": "studied_govt_school_6_to_12",
+          "op": "eq",
+          "value": true,
+          "text": "She studied classes 6 to 12 in a government school"
+        },
+        {
+          "id": "PP-4",
+          "field": "enrolled_higher_education",
+          "op": "eq",
+          "value": true,
+          "text": "She is enrolled in a first degree, diploma or ITI course"
+        }
+      ],
+      "notes": [
+        "Confirmed against myScheme: girls who studied classes 6–12 in a government school in Tamil Nadu and are in a first higher-education course. No family income limit.",
+        "Open question: whether government-aided schools count. Sources disagree.",
+        "Applications go through the college, not directly by the student."
+      ],
+      "sources": [
+        "https://myscheme.gov.in/schemes/pudhumai-penn-scheme",
+        "https://kygcms.tn.gov.in/cms_migrated/document/press_release/pr290723_e_1513.pdf"
+      ]
+    },
+    {
+      "id": "gruha-lakshmi",
+      "name": {
+        "en": "Gruha Lakshmi",
+        "ta": "கிருஹ லட்சுமி",
+        "kn": "ಗೃಹ ಲಕ್ಷ್ಮಿ"
+      },
+      "level": "state",
+      "state": "KA",
+      "category": "economic_mobility",
+      "benefit": {
+        "en": "₹2,000 a month to the woman head of the family",
+        "ta": "குடும்பத் தலைவிக்கு மாதம் ₹2,000",
+        "kn": "ಕುಟುಂಬದ ಯಜಮಾನಿಗೆ ತಿಂಗಳಿಗೆ ₹2,000"
+      },
+      "source_url": "https://sevasindhugs.karnataka.gov.in/",
+      "how_to_apply": "Apply on Seva Sindhu or at a Grama One / Karnataka One / Bangalore One centre with the ration card and Aadhaar.",
+      "last_checked": "2026-12-20",
+      "verification_status": "checked",
+      "criteria": [
+        {
+          "id": "GL-1",
+          "field": "state",
+          "op": "eq",
+          "value": "KA",
+          "text": "The family lives in Karnataka"
+        },
+        {
+          "id": "GL-2",
+          "field": "gender",
+          "op": "eq",
+          "value": "female",
+          "text": "The applicant is a woman"
+        },
+        {
+          "id": "GL-3",
+          "field": "is_head_of_family",
+          "op": "eq",
+          "value": true,
+          "text": "She is the head of the family on the ration card"
+        },
+        {
+          "id": "GL-4",
+          "field": "has_ration_card",
+          "op": "eq",
+          "value": true,
+          "text": "The household has a ration card (AAY, BPL or APL)"
+        },
+        {
+          "id": "GL-5",
+          "field": "is_income_tax_payer",
+          "op": "eq",
+          "value": false,
+          "text": "Neither she nor her husband pays income tax"
+        },
+        {
+          "id": "GL-6",
+          "field": "is_gst_filer",
+          "op": "eq",
+          "value": false,
+          "text": "Neither she nor her husband files GST returns"
+        }
+      ],
+      "notes": [
+        "Confirmed against the government order as reported: the woman head on the ration card, excluded if she or her husband pays income tax or files GST.",
+        "Not modelled yet: women who are themselves government employees or pensioners are excluded; only one woman per household.",
+        "Open question: whether GST registration alone disqualifies, or only active filing."
+      ],
+      "sources": [
+        "https://www.deccanherald.com/india/karnataka/tax-paying-women-out-of-gruha-lakshmi-karnataka-govt-1225467.html",
+        "https://sevasindhugs.karnataka.gov.in/"
+      ]
+    }
+  ]
+}

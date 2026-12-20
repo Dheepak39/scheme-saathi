@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Tamil", "Noto Sans Kannada", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #10201f;
+  --color-ink-soft: #4b5b59;
+  --color-paper: #fbf8f2;
+  --color-sand: #f2ece1;
+  --color-line: #e7dfd1;
+  --color-teal-950: #082f2c;
+  --color-teal-900: #0b4440;
+  --color-teal-800: #0f5c55;
+  --color-teal-700: #13756c;
+  --color-teal-100: #d7eeea;
+  --color-teal-50: #ecf7f5;
+  --color-marigold: #f6b23c;
+  --color-marigold-soft: #fdf0d6;
+  --color-ok: #15803d;
+  --color-ok-soft: #e3f4e8;
+  --color-no: #be3b3b;
+  --color-no-soft: #fbe6e4;
+  --color-ask: #2563a8;
+  --color-ask-soft: #e3eefa;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.dot-grid {
+  background-image: radial-gradient(circle at 1px 1px, rgb(16 32 31 / 0.09) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+.glass {
+  background: rgb(255 255 255 / 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border-radius: 999px;
+}
